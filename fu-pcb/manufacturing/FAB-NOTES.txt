@@ -1,0 +1,50 @@
+FU PLAQUE - 90 x 90 mm ENIG ARTWORK PCB / FABRICATION NOTES
+============================================================
+Revision: B (scaled from Rev A 120 x 120 mm)
+CAD: KiCad 10.0.6 (board file version 20260206)
+
+ORDER SUMMARY
+- Quantity: as ordered (prototype 1-5 pcs suggested)
+- Material: FR4, 1.6 mm, 2-layer, 1 oz (35 um) outer copper
+- Solder mask: RED, both sides
+- Surface finish: ENIG (immersion gold) on exposed copper pads
+- Silkscreen: white on bottom only (production notes); top silkscreen is empty
+- No solder paste stencil, no assembly, no BOM, no impedance control
+- No electrical circuit: the only net is ART, connecting the decorative
+  exposed-copper pads and the copper planes. There are no signal tracks.
+- Board outline: 90.0 x 90.0 mm diamond (a 45-degree rotated square; side
+  length 63.64 mm). Edge.Cuts drawn with 0.10 mm line; nominal routed outline
+  is the line centreline (Gerber envelope is 90.1 mm). Fits the 100 x 100 mm
+  JLCPCB price tier; confirm current live pricing before ordering.
+- Hole (primary variant): 1 x 3.2 mm PTH, located 27.4 mm above board centre
+  on the vertical centreline. Pad/annular ring 4.2 mm (0.50 mm radial width),
+  exposed ENIG both sides, connected to the ART copper planes. The hole and
+  its ring were intentionally kept at the original size for easy hanging.
+- No LED, no components, no connector, no mounting hardware footprint.
+- No Paste layers are supplied because there are no SMD assembly parts.
+
+IMPORTANT PROCESS NOTES
+- Exposed gold artwork is defined by F.Cu pads with F.Mask openings. The
+  top/bottom copper planes are covered by red solder mask and must remain
+  covered, except the ENIG hanging-hole ring.
+- Please use immersion gold (ENIG); do not substitute HASL on the exposed
+  artwork pads.
+- Minimum exposed-copper feature is about 0.46 mm (outer frame line).
+- Minimum cosmetic spacing between separate gold features is about 0.45 mm.
+  These features share one CAD net, so normal electrical DRC clearance does
+  not apply between them; preserve the visible pattern and red mask webs.
+- Red solder mask webs must remain intact between the glyph and the border
+  (no solder mask slivers under 0.2 mm are intended; the smallest web is
+  about 0.45 mm).
+- Board thickness tolerance and standard ENIG appearance are acceptable.
+
+FILES
+- Use fu-plaque-gerbers.zip for fabrication: F.Cu, B.Cu, F.Mask, B.Mask,
+  F.Silkscreen (empty), B.Silkscreen, Edge.Cuts, Excellon drill and Gerber job.
+- For the version strictly matching the reference image without a hole, use
+  variants/fu-plaque-no-hole-gerbers.zip (no drill hits; single copper plane).
+
+VERIFICATION
+- KiCad DRC (severity all): 0 violations, 0 unconnected items, 0 footprint errors.
+- Drill report: 1 x 3.2 mm PTH in primary version; 0 holes in no-hole version.
+- Fabricator should run its own DFM/CAM review before production.
